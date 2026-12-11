@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pet Feeder</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #eef2ed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 30px #00000012;
+      text-align: center;
+    }
+
+    h1 {
+      color: #334d3b;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    .status {
+      background: #f1f5f0;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+
+    .status span {
+      font-weight: bold;
+      color: #777;
+    }
+
+    .ip-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: #477c55;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #355f40;
+    }
+
+    button:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 20px;
+      color: #555;
+      min-height: 24px;
+    }
+
+    .footer {
+      margin-top: 25px;
+      color: #999;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Pet Feeder</h1>
+
+    <p class="subtitle">
+      Dispensador automático de alimento
+    </p>
+
+    <div class="status">
+      Estado: <span id="status">Sin verificar</span>
+    </div>
+
+    <label for="espIP">Dirección IP de la ESP32</label>
+
+    <input
+      class="ip-input"
+      id="espIP"
+      type="text"
+      placeholder="Ejemplo: 192.168.1.100"
+    >
+
+    <button id="dispenseBtn" onclick="dispensar()">
+      DISPENSAR ALIMENTO
+    </button>
+
+    <p id="message">Esperando comando...</p>
+
+    <div class="footer">
+      PET FEEDER - CONTROL LOCAL
+    </div>
+
+  </div>
+
+  <script>
+
+    async function dispensar() {
+
+      const ip = document.getElementById("espIP").value.trim();
+
+      const button = document.getElementById("dispenseBtn");
+      const message = document.getElementById("message");
+      const status = document.getElementById("status");
+
+      if (!ip) {
+        message.textContent = "Introduce la IP de la ESP32";
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = "Dispensando alimento...";
+      status.textContent = "En proceso";
+
+      try {
+
+        const response = await fetch(
+          `http://${ip}/dispense`,
+          {
+            method: "POST"
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Error en el dispensador");
+        }
+
+        message.textContent = "¡Alimento dispensado correctamente!";
+        status.textContent = "Disponible";
+
+      } catch (error) {
+
+        message.textContent = "Error: " + error.message;
+        status.textContent = "Sin conexión";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+    }
+
+  </script>
+
+</body>
+</html>
