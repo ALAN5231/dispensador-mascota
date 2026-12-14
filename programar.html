@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PetCare | Programar alimentación</title>
+
+    <link rel="stylesheet" href="cssprogramar.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ICONOS SVG -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="display: none;">
+
+        <symbol id="icon-flecha" viewBox="0 0 24 24">
+            <path d="M19 12H5 M12 19L5 12L12 5"/>
+        </symbol>
+
+        <symbol id="icon-reloj" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6V12L16 14"/>
+        </symbol>
+
+        <symbol id="icon-calendario" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3V7 M8 3V7 M3 10H21"/>
+        </symbol>
+
+        <symbol id="icon-editar" viewBox="0 0 24 24">
+            <path d="M12 20H21
+                     M16 4L20 8
+                     M4 16L16 4
+                     Q18 2 20 4
+                     Q22 6 20 8
+                     L8 20L3 21Z"/>
+        </symbol>
+
+        <symbol id="icon-eliminar" viewBox="0 0 24 24">
+            <path d="M3 6H21 M9 6V3H15V6
+                     M5 6L6 21H18L19 6
+                     M10 10V17 M14 10V17"/>
+        </symbol>
+
+        <symbol id="icon-agregar" viewBox="0 0 24 24">
+            <path d="M12 5V19 M5 12H19"/>
+        </symbol>
+
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 11V17 M12 7H12.01"/>
+        </symbol>
+
+    </svg>
+
+
+    <main class="app app-programar">
+
+        <!-- ENCABEZADO -->
+
+        <header class="encabezado-pantalla">
+
+            <a href="index.html"
+               class="btn-regresar"
+               aria-label="Regresar al inicio">
+
+                <svg>
+                    <use href="#icon-flecha"/>
+                </svg>
+
+            </a>
+
+            <h1>Programar comida</h1>
+
+            <svg class="icono-encabezado">
+                <use href="#icon-calendario"/>
+            </svg>
+
+        </header>
+
+
+        <p class="descripcion-pantalla">
+
+            Organiza los horarios de alimentación
+            de tu mascota, estés donde estés.
+
+        </p>
+
+
+        <!-- PROXIMA ALIMENTACION -->
+
+        <section class="tarjeta-proxima">
+
+            <div class="icono-proxima">
+
+                <svg>
+                    <use href="#icon-reloj"/>
+                </svg>
+
+            </div>
+
+            <div class="datos-proxima">
+
+                <p>Próxima alimentación</p>
+
+                <h2>18:00</h2>
+
+                <span>Hoy</span>
+
+            </div>
+
+            <span class="cantidad">50 g</span>
+
+        </section>
+
+
+        <!-- HORARIOS REGISTRADOS -->
+
+        <section class="seccion-horarios">
+
+            <div class="titulo-horarios">
+
+                <h2>Mis horarios</h2>
+
+                <span>3 horarios</span>
+
+            </div>
+
+
+            <div class="lista-horarios">
+
+
+                <!-- HORARIO 1: DESAYUNO -->
+
+                <article class="tarjeta-horario">
+
+                    <div class="contenido-horario">
+
+                        <div class="icono-horario">
+
+                            <svg>
+                                <use href="#icon-reloj"/>
+                            </svg>
+
+                        </div>
+
+                        <div class="datos-horario">
+
+                            <h3>08:00</h3>
+
+                            <p>Desayuno · 50 g</p>
+
+                            <small>Todos los días</small>
+
+                        </div>
+
+                        <label class="interruptor">
+
+                            <input type="checkbox"
+                                   aria-label="Activar desayuno"
+                                   checked>
+
+                            <span class="deslizador"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="acciones-horario">
+
+                        <button class="btn-editar">
+
+                            <svg>
+                                <use href="#icon-editar"/>
+                            </svg>
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-eliminar">
+
+                            <svg>
+                                <use href="#icon-eliminar"/>
+                            </svg>
+
+                            Eliminar
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- HORARIO 2: COMIDA -->
+
+                <article class="tarjeta-horario">
+
+                    <div class="contenido-horario">
+
+                        <div class="icono-horario">
+
+                            <svg>
+                                <use href="#icon-reloj"/>
+                            </svg>
+
+                        </div>
+
+                        <div class="datos-horario">
+
+                            <h3>14:00</h3>
+
+                            <p>Comida · 50 g</p>
+
+                            <small>Todos los días</small>
+
+                        </div>
+
+                        <label class="interruptor">
+
+                            <input type="checkbox"
+                                   aria-label="Activar comida"
+                                   checked>
+
+                            <span class="deslizador"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="acciones-horario">
+
+                        <button class="btn-editar">
+
+                            <svg>
+                                <use href="#icon-editar"/>
+                            </svg>
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-eliminar">
+
+                            <svg>
+                                <use href="#icon-eliminar"/>
+                            </svg>
+
+                            Eliminar
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- HORARIO 3: CENA -->
+
+                <article class="tarjeta-horario">
+
+                    <div class="contenido-horario">
+
+                        <div class="icono-horario">
+
+                            <svg>
+                                <use href="#icon-reloj"/>
+                            </svg>
+
+                        </div>
+
+                        <div class="datos-horario">
+
+                            <h3>18:00</h3>
+
+                            <p>Cena · 50 g</p>
+
+                            <small>Todos los días</small>
+
+                        </div>
+
+                        <label class="interruptor">
+
+                            <input type="checkbox"
+                                   aria-label="Activar cena"
+                                   checked>
+
+                            <span class="deslizador"></span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="acciones-horario">
+
+                        <button class="btn-editar">
+
+                            <svg>
+                                <use href="#icon-editar"/>
+                            </svg>
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-eliminar">
+
+                            <svg>
+                                <use href="#icon-eliminar"/>
+                            </svg>
+
+                            Eliminar
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- AGREGAR HORARIO -->
+
+        <button class="btn-dispensar">
+
+            <svg>
+                <use href="#icon-agregar"/>
+            </svg>
+
+            Agregar horario
+
+        </button>
+
+
+        <!-- MENSAJE INFORMATIVO -->
+
+        <section class="aviso-programacion">
+
+            <svg>
+                <use href="#icon-info"/>
+            </svg>
+
+            <p>
+                Personaliza los horarios de
+                alimentación de tu mascota.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

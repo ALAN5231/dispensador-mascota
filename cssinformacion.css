@@ -1,0 +1,634 @@
+
+/* =====================================
+   PALETA DE COLORES
+===================================== */
+
+:root {
+
+    --cafe-oscuro: #614615;
+    --dorado-claro: #E6BF77;
+    --dorado: #E0A332;
+    --cafe-secundario: #615132;
+    --dorado-oscuro: #AD7E26;
+
+    --fondo: #FAF7F0;
+    --crema: #F3E7D2;
+    --blanco: #FFFDF8;
+
+    --sombra: 0 4px 15px rgba(97, 70, 21, 0.10);
+
+}
+
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: 'Nunito', sans-serif;
+
+    background-color: var(--fondo);
+    color: var(--cafe-oscuro);
+
+    display: flex;
+    justify-content: center;
+
+    min-height: 100vh;
+
+}
+
+.app {
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 18px 0;
+    gap: 18px;
+
+}
+
+button {
+
+    font-family: inherit;
+    color: inherit;
+
+    background: transparent;
+
+    border: none;
+    cursor: pointer;
+
+}
+
+a,
+a:visited {
+
+    color: var(--cafe-oscuro);
+    text-decoration: none;
+
+}
+
+svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.encabezado h1 {
+
+    font-size: 24px;
+    font-weight: 900;
+
+    flex: 1;
+
+}
+
+.btn-regresar {
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+}
+
+.icono-encabezado {
+
+    color: var(--dorado-oscuro);
+
+    width: 26px;
+    height: 26px;
+
+}
+
+
+/* =====================================
+   TARJETA DE BIENVENIDA
+===================================== */
+
+.bienvenida {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 135px;
+
+    padding: 22px 18px;
+
+    background: linear-gradient(
+        120deg,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    border-radius: 24px;
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+
+}
+
+.texto-bienvenida {
+
+    position: relative;
+
+    width: 72%;
+
+    z-index: 1;
+
+}
+
+.texto-bienvenida h2 {
+
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+
+    margin-bottom: 10px;
+
+}
+
+.texto-bienvenida p {
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--cafe-secundario);
+
+}
+
+.huella-decorativa {
+
+    position: absolute;
+
+    right: 12px;
+    bottom: 18px;
+
+    width: 95px;
+    height: 95px;
+
+    fill: var(--dorado-oscuro);
+    stroke: none;
+
+    opacity: 0.5;
+
+    transform: rotate(-20deg);
+
+}
+
+
+/* =====================================
+   BUSCADOR
+===================================== */
+
+.buscador {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 16px;
+
+    background-color: var(--blanco);
+
+    border: 1px solid #E6D9C1;
+    border-radius: 30px;
+
+}
+
+.buscador svg {
+
+    width: 21px;
+    height: 21px;
+
+    color: var(--dorado-oscuro);
+
+}
+
+.buscador input {
+
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    color: var(--cafe-oscuro);
+
+}
+
+.buscador input::placeholder {
+
+    color: #9A8C73;
+
+}
+
+.buscador:focus-within {
+
+    border-color: var(--dorado-oscuro);
+
+}
+
+
+/* =====================================
+   TITULOS DE SECCION
+===================================== */
+
+.titulo-seccion {
+
+    font-size: 18px;
+    font-weight: 900;
+
+    margin-bottom: 13px;
+
+}
+
+
+/* =====================================
+   CATEGORIAS DE ANIMALES
+===================================== */
+
+.categorias {
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+
+}
+
+.tarjeta-animal {
+
+    background-color: var(--blanco);
+
+    border-radius: 20px;
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+
+    transition: transform 0.2s ease;
+
+}
+
+.tarjeta-animal img {
+
+    display: block;
+
+    width: 100%;
+    height: 125px;
+
+    object-fit: cover;
+
+    background-color: var(--crema);
+
+}
+
+.nombre-animal {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 13px;
+
+}
+
+.nombre-animal h3 {
+
+    font-size: 16px;
+    font-weight: 900;
+
+}
+
+.nombre-animal svg {
+
+    width: 19px;
+    height: 19px;
+
+    color: var(--dorado-oscuro);
+
+}
+
+.tarjeta-animal:hover {
+
+    transform: translateY(-3px);
+
+}
+
+
+/* =====================================
+   CONSEJOS Y CUIDADOS
+===================================== */
+
+.lista-consejos {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+.tarjeta-consejo {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background-color: var(--blanco);
+
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.icono-consejo {
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    flex-shrink: 0;
+
+}
+
+.icono-consejo svg {
+
+    width: 25px;
+    height: 25px;
+
+}
+
+
+/* Colores de cada categoria */
+
+.alimentacion {
+
+    background-color: var(--crema);
+    color: var(--dorado-oscuro);
+
+}
+
+.hidratacion {
+
+    background-color: #E5EDF0;
+    color: #527C91;
+
+}
+
+.salud {
+
+    background-color: #F2E1D9;
+    color: #B86C55;
+
+}
+
+.rutinas {
+
+    background-color: #E8EBD9;
+    color: #75804B;
+
+}
+
+
+/* Texto de los consejos */
+
+.texto-consejo {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.texto-consejo h3 {
+
+    font-size: 14px;
+    font-weight: 900;
+
+    margin-bottom: 4px;
+
+}
+
+.texto-consejo p {
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: var(--cafe-secundario);
+
+}
+
+.flecha-consejo {
+
+    width: 18px;
+    height: 18px;
+
+    color: var(--dorado-oscuro);
+
+}
+
+
+/* =====================================
+   MENU INFERIOR
+===================================== */
+
+.menu-inferior {
+
+    position: sticky;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 8px;
+
+    background-color: var(--fondo);
+
+    border-top: 1px solid #E6D9C1;
+
+    padding: 12px 0 16px;
+
+    margin-top: auto;
+
+}
+
+.opcion-menu {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    flex: 1;
+
+    min-height: 60px;
+
+    color: var(--cafe-secundario);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+}
+
+.opcion-menu svg {
+
+    width: 23px;
+    height: 23px;
+
+}
+
+.opcion-menu.activo {
+
+    color: var(--cafe-oscuro);
+    font-weight: 900;
+
+}
+
+.icono-activo {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 34px;
+
+    background-color: var(--dorado-claro);
+
+    border-radius: 20px;
+
+}
+
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 360px) {
+
+    .app {
+
+        padding: 20px 12px 0;
+        gap: 14px;
+
+    }
+
+    .encabezado h1 {
+
+        font-size: 21px;
+
+    }
+
+    .texto-bienvenida h2 {
+
+        font-size: 22px;
+
+    }
+
+    .huella-decorativa {
+
+        width: 75px;
+        height: 75px;
+
+    }
+
+    .tarjeta-animal img {
+
+        height: 105px;
+
+    }
+
+    .categorias {
+
+        gap: 10px;
+
+    }
+
+    .tarjeta-consejo {
+
+        padding: 11px;
+        gap: 9px;
+
+    }
+
+    .texto-consejo h3 {
+
+        font-size: 13px;
+
+    }
+
+    .texto-consejo p {
+
+        font-size: 10px;
+
+    }
+
+}

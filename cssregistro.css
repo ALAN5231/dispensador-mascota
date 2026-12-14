@@ -1,0 +1,822 @@
+
+/* =====================================
+   PALETA DE COLORES
+===================================== */
+
+:root {
+
+    --cafe-oscuro: #614615;
+    --dorado-claro: #E6BF77;
+    --dorado: #E0A332;
+    --cafe-secundario: #615132;
+    --dorado-oscuro: #AD7E26;
+
+    --fondo: #FAF7F0;
+    --crema: #F3E7D2;
+    --blanco: #FFFDF8;
+
+    --verde: #348A43;
+    --verde-claro: #E4EFDA;
+
+    --sombra: 0 4px 15px rgba(97, 70, 21, 0.10);
+
+}
+
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: 'Nunito', sans-serif;
+
+    background-color: var(--fondo);
+    color: var(--cafe-oscuro);
+
+    display: flex;
+    justify-content: center;
+
+    min-height: 100vh;
+
+}
+
+.app {
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 18px 0;
+    gap: 18px;
+
+}
+
+button {
+
+    font-family: inherit;
+    color: inherit;
+
+    background: transparent;
+
+    border: none;
+    cursor: pointer;
+
+}
+
+a,
+a:visited {
+
+    color: var(--cafe-oscuro);
+    text-decoration: none;
+
+}
+
+svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.encabezado h1 {
+
+    font-size: 24px;
+    font-weight: 900;
+
+    flex: 1;
+
+}
+
+.btn-regresar {
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+
+    border-radius: 50%;
+    flex-shrink: 0;
+
+}
+
+.icono-encabezado {
+
+    width: 26px;
+    height: 26px;
+
+    color: var(--dorado-oscuro);
+
+}
+
+.descripcion {
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--cafe-secundario);
+
+}
+
+
+/* =====================================
+   TARJETA DE RESUMEN
+===================================== */
+
+.tarjeta-resumen {
+
+    padding: 20px;
+
+    background: linear-gradient(
+        120deg,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    border-radius: 24px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.encabezado-resumen {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+
+}
+
+.encabezado-resumen h2 {
+
+    font-size: 15px;
+    font-weight: 800;
+
+}
+
+.datos-resumen {
+
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+
+    gap: 15px;
+
+}
+
+.dato-resumen h3 {
+
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.2;
+
+}
+
+.dato-resumen h3 span {
+
+    font-size: 24px;
+
+}
+
+.dato-resumen p {
+
+    font-size: 11px;
+    font-weight: 700;
+
+    margin-top: 5px;
+
+    color: var(--cafe-secundario);
+
+}
+
+.dato-resumen:last-child {
+
+    border-left: 1px solid rgba(97, 70, 21, 0.3);
+
+    padding-left: 20px;
+
+}
+
+
+/* =====================================
+   SELECTOR DE PERIODO
+===================================== */
+
+.selector-periodo {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 5px;
+    padding: 5px;
+
+    background-color: var(--crema);
+
+    border-radius: 30px;
+
+}
+
+.selector-periodo label {
+
+    position: relative;
+    cursor: pointer;
+
+}
+
+.selector-periodo input {
+
+    position: absolute;
+    opacity: 0;
+
+}
+
+.selector-periodo span {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--cafe-secundario);
+
+    transition: 0.2s ease;
+
+}
+
+.selector-periodo input:checked + span {
+
+    background-color: var(--blanco);
+    color: var(--cafe-oscuro);
+
+    font-weight: 900;
+
+    box-shadow: 0 2px 6px rgba(97, 70, 21, 0.08);
+
+}
+
+.selector-periodo input:focus-visible + span {
+
+    outline: 2px solid var(--cafe-oscuro);
+
+}
+
+
+/* =====================================
+   TARJETA DE GRAFICA
+===================================== */
+
+.tarjeta-grafica {
+
+    padding: 18px 15px;
+
+    background-color: var(--blanco);
+
+    border-radius: 22px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.encabezado-grafica {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+}
+
+.encabezado-grafica h2 {
+
+    font-size: 16px;
+    font-weight: 900;
+
+}
+
+.encabezado-grafica svg {
+
+    color: var(--dorado-oscuro);
+
+}
+
+.descripcion-grafica {
+
+    font-size: 11px;
+
+    color: var(--cafe-secundario);
+
+    margin-top: 5px;
+
+}
+
+
+/* =====================================
+   GRAFICA DE BARRAS
+===================================== */
+
+.contenedor-grafica {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+}
+
+
+/* Eje vertical */
+
+.eje-y {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    height: 150px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    color: #9A8C73;
+
+    text-align: right;
+
+}
+
+.eje-y span {
+
+    line-height: 1;
+
+}
+
+
+/* Area de la grafica */
+
+.area-grafica {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.barras {
+
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+
+    align-items: end;
+
+    gap: 10px;
+
+    height: 150px;
+
+    background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent calc(25% - 1px),
+        #E6D9C1 calc(25% - 1px),
+        #E6D9C1 25%
+    );
+
+    border-bottom: 1px solid #E6D9C1;
+
+}
+
+.columna {
+
+    height: 100%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+}
+
+.barra {
+
+    width: 100%;
+    max-width: 25px;
+
+    height: var(--altura);
+
+    background: linear-gradient(
+        to top,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    border-radius: 6px 6px 0 0;
+
+    transition: 0.3s ease;
+
+}
+
+.barra:hover {
+
+    filter: brightness(0.93);
+
+}
+
+.barra-actual {
+
+    background: var(--dorado-oscuro);
+
+}
+
+
+/* Dias de la semana */
+
+.eje-x {
+
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 10px;
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    text-align: center;
+
+    color: var(--cafe-secundario);
+
+}
+
+.dia-actual {
+
+    font-weight: 900;
+    color: var(--dorado-oscuro);
+
+}
+
+
+/* =====================================
+   HISTORIAL DE ALIMENTACION
+===================================== */
+
+.titulo-historial {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+}
+
+.titulo-historial h2 {
+
+    font-size: 18px;
+    font-weight: 900;
+
+}
+
+.btn-filtro {
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+
+    border-radius: 10px;
+
+    color: var(--dorado-oscuro);
+
+    flex-shrink: 0;
+
+}
+
+.fecha-historial {
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--cafe-secundario);
+
+    margin-bottom: 12px;
+
+}
+
+.lista-registros {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* =====================================
+   TARJETAS DE REGISTROS
+===================================== */
+
+.tarjeta-registro {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 13px;
+
+    background-color: var(--blanco);
+
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.icono-registro {
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+    color: var(--dorado-oscuro);
+
+    border-radius: 13px;
+
+    flex-shrink: 0;
+
+}
+
+.icono-registro svg {
+
+    width: 24px;
+    height: 24px;
+
+}
+
+
+/* Diferenciar alimentacion manual */
+
+.icono-registro.manual {
+
+    background-color: #E8EBD9;
+    color: #75804B;
+
+}
+
+
+/* Datos del registro */
+
+.datos-registro {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.datos-registro h3 {
+
+    font-size: 15px;
+    font-weight: 900;
+
+    margin-bottom: 3px;
+
+}
+
+.datos-registro p {
+
+    font-size: 11px;
+
+    color: var(--cafe-secundario);
+
+}
+
+.estado-registro {
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    color: var(--verde);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-top: 5px;
+
+}
+
+.estado-registro svg {
+
+    width: 13px;
+    height: 13px;
+
+}
+
+.cantidad {
+
+    font-size: 20px;
+    font-weight: 900;
+
+    color: var(--cafe-oscuro);
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================
+   MENU INFERIOR
+===================================== */
+
+.menu-inferior {
+
+    position: sticky;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 8px;
+
+    padding: 12px 0 16px;
+
+    background-color: var(--fondo);
+
+    border-top: 1px solid #E6D9C1;
+
+    margin-top: auto;
+
+}
+
+.opcion-menu,
+.opcion-menu:visited {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    gap: 6px;
+
+    min-height: 60px;
+
+    color: var(--cafe-secundario);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+}
+
+.opcion-menu svg {
+
+    width: 23px;
+    height: 23px;
+
+}
+
+.opcion-menu.activo {
+
+    color: var(--cafe-oscuro);
+    font-weight: 900;
+
+}
+
+.icono-activo {
+
+    width: 55px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--dorado-claro);
+
+    border-radius: 20px;
+
+}
+
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 360px) {
+
+    .app {
+
+        padding: 20px 12px 0;
+        gap: 14px;
+
+    }
+
+    .tarjeta-resumen {
+
+        padding: 16px;
+
+    }
+
+    .dato-resumen h3 {
+
+        font-size: 32px;
+
+    }
+
+    .dato-resumen:last-child {
+
+        padding-left: 12px;
+
+    }
+
+    .tarjeta-grafica {
+
+        padding: 15px 12px;
+
+    }
+
+    .barras,
+    .eje-x {
+
+        gap: 6px;
+
+    }
+
+    .titulo-historial h2 {
+
+        font-size: 16px;
+
+    }
+
+    .tarjeta-registro {
+
+        padding: 12px 10px;
+        gap: 9px;
+
+    }
+
+    .cantidad {
+
+        font-size: 18px;
+
+    }
+
+}

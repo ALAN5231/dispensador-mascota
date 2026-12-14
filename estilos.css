@@ -1,0 +1,678 @@
+
+/* PALETA DE COLORES*/
+
+:root {
+    --cafe-oscuro: #614615;
+    --dorado-claro: #E6BF77;
+    --dorado: #E0A332;
+    --cafe-secundario: #615132;
+    --dorado-oscuro: #AD7E26;
+
+    --fondo: #FAF7F0;
+    --crema: #F3E7D2;
+    --blanco: #FFFDF8;
+
+    --verde: #348A43;
+    --verde-claro: #E4EFDA;
+
+    --sombra: 0 4px 15px rgba(97, 70, 21, 0.10);
+}
+
+
+/* CONFIGURACION GENERAL*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #EDE8DF;
+    color: var(--cafe-oscuro);
+
+    display: flex;
+    justify-content: center;
+
+    min-height: 100dvh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--dorado-oscuro);
+    outline-offset: 3px;
+}
+
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+
+    background-color: var(--fondo);
+
+    padding: 24px 18px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* ENCABEZADO */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.logo h1 {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    color: var(--dorado);
+    fill: var(--dorado);
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.boton-icono {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--blanco);
+    border-radius: 50%;
+    box-shadow: var(--sombra);
+}
+
+.boton-icono svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.7;
+}
+
+
+/* TARJETA DE BIENVENIDA */
+
+.bienvenida {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 14px;
+
+    background: linear-gradient(
+        120deg,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.bienvenida img {
+    width: 74px;
+    height: 74px;
+
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--fondo);
+
+    padding: 4px;
+}
+
+.saludo {
+    position: relative;
+    z-index: 1;
+}
+
+.saludo h2 {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.saludo p {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.huella {
+    position: absolute;
+    right: 15px;
+    bottom: 12px;
+
+    width: 48px;
+    height: 48px;
+
+    color: var(--dorado-oscuro);
+    fill: var(--dorado-oscuro);
+    opacity: 0.20;
+
+    transform: rotate(-20deg);
+}
+
+
+/* TARJETA DEL DISPENSADOR */
+
+.tarjeta-dispensador {
+    padding: 18px 14px;
+
+    background-color: var(--blanco);
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+}
+
+.titulo-dispensador {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.titulo-dispensador h3 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.titulo-dispensador h3 svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* Estado de conexion */
+
+.estado {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    padding: 5px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.punto {
+    width: 8px;
+    height: 8px;
+
+    background-color: var(--verde);
+    border-radius: 50%;
+}
+
+
+/* Distribucion del dispensador */
+
+.contenido-dispensador {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: center;
+}
+
+.imagen-dispensador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding-right: 12px;
+}
+
+.imagen-dispensador img {
+    width: 100%;
+    height: 200px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 8px 5px rgba(97, 70, 21, 0.15)
+    );
+}
+
+.informacion {
+    border-left: 1px solid #E6D9C1;
+    padding-left: 14px;
+}
+
+.informacion p {
+    font-size: 12px;
+    color: var(--cafe-secundario);
+    font-weight: 600;
+}
+
+.porcentaje {
+    font-size: 39px;
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+
+/* Barra de nivel de alimento */
+
+.barra-progreso {
+    width: 100%;
+    height: 13px;
+
+    background-color: var(--crema);
+    border-radius: 20px;
+    overflow: hidden;
+
+    margin-top: 6px;
+}
+
+.progreso {
+    width: 75%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--dorado),
+        var(--dorado-oscuro)
+    );
+
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.informacion hr {
+    border: none;
+    border-top: 1px solid #E6D9C1;
+    margin: 18px 0;
+}
+
+
+/* Ultima porcion */
+
+.ultima-porcion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ultima-porcion svg {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.ultima-porcion strong {
+    font-size: 16px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+
+/* PROXIMA ALIMENTACION*/
+
+.proxima-alimentacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background-color: var(--crema);
+    border-radius: 20px;
+
+    padding: 16px;
+}
+
+.proxima-alimentacion svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    stroke-width: 1.7;
+}
+
+.horario {
+    flex: 1;
+}
+
+.horario p {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.horario h3 {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.cantidad {
+    background-color: var(--blanco);
+
+    padding: 7px 16px;
+    border-radius: 25px;
+
+    font-size: 17px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+
+/* BOTONES PRINCIPALES */
+
+.controles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-dispensar,
+.btn-programar {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    border-radius: 30px;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    transition: all 0.2s ease;
+}
+
+.btn-dispensar {
+    background: linear-gradient(
+        110deg,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    box-shadow: var(--sombra);
+}
+
+.btn-programar {
+    background-color: transparent;
+    border: 1.5px solid var(--cafe-oscuro);
+}
+
+.btn-dispensar svg,
+.btn-programar svg {
+    width: 25px;
+    height: 25px;
+}
+
+.btn-dispensar:hover {
+    background: var(--dorado-claro);
+}
+
+.btn-programar:hover {
+    background-color: var(--crema);
+}
+
+.btn-dispensar:active,
+.btn-programar:active {
+    transform: scale(0.97);
+}
+
+
+/* MENU DE NAVEGACION INFERIOR*/
+
+.menu-inferior {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background-color: var(--fondo);
+    border-top: 1px solid #E6D9C1;
+
+    margin-top: auto;
+    padding: 14px 0 22px;
+
+    position: sticky;
+    bottom: 0;
+}
+
+.opcion-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    background-color: transparent;
+    color: var(--cafe-oscuro);
+}
+
+.opcion-menu svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.6;
+    color: var(--dorado-oscuro);
+}
+
+.opcion-menu span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.opcion-menu:hover {
+    color: var(--dorado-oscuro);
+}
+
+
+/* ADAPTACION A PANTALLAS PEQUENAS */
+
+@media (max-width: 360px) {
+
+    .app {
+        padding: 18px 12px 0;
+        gap: 12px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .saludo h2 {
+        font-size: 20px;
+    }
+
+    .imagen-dispensador img {
+        height: 160px;
+    }
+
+    .ultima-porcion strong {
+        font-size: 13px;
+    }
+
+    .informacion {
+        padding-left: 10px;
+    }
+
+    .cantidad {
+        padding: 6px 10px;
+    }
+
+    .horario h3 {
+        font-size: 17px;
+    }
+}
+.btn-programar,
+.btn-programar:visited {
+    color: #614615;
+    text-decoration: none;
+}
+
+.btn-dispensar,
+.btn-dispensar:visited,
+.btn-programar,
+.btn-programar:visited {
+
+    color: #614615;
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: inherit;
+
+}
+
+.opcion-menu,
+.opcion-menu:visited {
+
+    color: #615132;
+    text-decoration: none;
+
+    font-family: inherit;
+
+}
+
+.opcion-menu,
+.opcion-menu:visited {
+
+    color: #615132;
+    text-decoration: none;
+    font-family: inherit;
+
+}
+/* =====================================
+   INTEGRACION ESP32: NIVEL DEL CONTENEDOR
+===================================== */
+.contenido-dispensador {
+    align-items: center;
+}
+.simulador-contenedor {
+    width: 132px;
+    min-width: 132px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px auto;
+}
+.tapa-contenedor {
+    width: 100px;
+    height: 13px;
+    border-radius: 7px 7px 3px 3px;
+    background: #AD7E26;
+    border: 2px solid #614615;
+}
+.cuerpo-contenedor {
+    position: relative;
+    width: 112px;
+    height: 178px;
+    overflow: hidden;
+    border: 4px solid #AD7E26;
+    border-top: 3px solid #E6BF77;
+    border-radius: 9px 9px 20px 20px;
+    background: linear-gradient(90deg, #f2eadb, #fffdf8 45%, #eadcc5);
+    display: flex;
+    align-items: flex-end;
+}
+.relleno-alimento {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background:
+      radial-gradient(ellipse at 20% 25%, #E6BF77 0 3px, transparent 4px),
+      radial-gradient(ellipse at 65% 50%, #AD7E26 0 4px, transparent 5px),
+      radial-gradient(ellipse at 35% 75%, #614615 0 3px, transparent 4px),
+      #D6A354;
+    background-size: 19px 17px, 23px 20px, 17px 19px, auto;
+    transition: height .45s ease;
+}
+.marca-nivel {
+    position: absolute;
+    right: 3px;
+    z-index: 1;
+    color: #614615;
+    font-size: 8px;
+    font-weight: 900;
+    background: rgba(255,253,248,.75);
+    padding: 1px 2px;
+    border-radius: 3px;
+}
+.marca-25 { bottom: 25%; }
+.marca-50 { bottom: 50%; }
+.marca-75 { bottom: 75%; }
+.base-contenedor {
+    width: 125px;
+    height: 8px;
+    border-radius: 0 0 8px 8px;
+    background: #614615;
+}
+.lectura-distancia {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--cafe-secundario);
+}
+.lectura-distancia svg { width: 16px; height: 16px; }
+.etiqueta-nivel {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 10px;
+    font-weight: 800;
+}
+.nota-sensor {
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--cafe-secundario);
+    text-align: center;
+}
+.estado-desconectado {
+    background: #F8E4DF !important;
+    color: #A43F2D !important;
+}
+.estado-desconectado .punto {
+    background: #A43F2D !important;
+}
+@media (max-width: 360px) {
+    .simulador-contenedor { transform: scale(.9); transform-origin: center; }
+}

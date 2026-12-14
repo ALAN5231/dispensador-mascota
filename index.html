@@ -1,283 +1,221 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dispensador inteligente</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    <title>PetCare</title>
 
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  color: #263238;
-}
+    <link rel="stylesheet" href="estilos.css">
 
-main {
-  max-width: 480px;
-  margin: auto;
-}
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-h1 {
-  text-align: center;
-  color: #334155;
-}
-
-.panel {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  margin: 18px 0;
-  box-shadow: 0 3px 12px #00000012;
-}
-
-.estado {
-  text-align: center;
-  color: #64748b;
-}
-
-.porcentaje {
-  font-size: 38px;
-  font-weight: bold;
-  text-align: center;
-  margin: 12px;
-  color: #16a34a;
-}
-
-.contenedor {
-  width: 160px;
-  height: 220px;
-  margin: 20px auto;
-  border: 4px solid #64748b;
-  border-radius: 12px 12px 25px 25px;
-  background: #e8edf1;
-  overflow: hidden;
-  display: flex;
-  align-items: end;
-}
-
-.alimento {
-  width: 100%;
-  height: 0%;
-  background: #d6a354;
-  transition: height 0.5s ease;
-}
-
-.datos {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  text-align: center;
-}
-
-.dato {
-  flex: 1;
-  background: #f1f5f9;
-  border-radius: 10px;
-  padding: 12px 5px;
-}
-
-.dato strong {
-  display: block;
-  font-size: 20px;
-  margin-top: 6px;
-}
-
-.botones {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-button {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 10px;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  background: #2563eb;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-button:hover:not(:disabled) {
-  filter: brightness(0.92);
-}
-
-#mensaje {
-  text-align: center;
-  color: #64748b;
-  font-size: 14px;
-  margin-top: 15px;
-}
-</style>
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-<main>
 
-<h1>Dispensador inteligente</h1>
+    <main class="app">
 
-<div class="panel">
-  <p class="estado" id="conexion">Conectando con ESP32...</p>
+        <!-- Encabezado -->
+        <header class="encabezado">
 
-  <h3 style="text-align:center">Nivel de alimento</h3>
+            <div class="logo">
+                <i data-lucide="paw-print"></i>
+                <h1>PetName</h1>
+            </div>
 
-  <div class="porcentaje" id="porcentaje">--%</div>
+            <div class="acciones">
+                <button class="boton-icono">
+                    <i data-lucide="bell"></i>
+                </button>
 
-  <div class="contenedor">
-    <div class="alimento" id="alimento"></div>
-  </div>
+                <button class="boton-icono">
+                    <i data-lucide="user-round"></i>
+                </button>
+            </div>
 
-  <div class="datos">
-    <div class="dato">
-      Distancia
-      <strong id="distancia">-- cm</strong>
-    </div>
+        </header>
 
-    <div class="dato">
-      Estado
-      <strong id="nivelEstado">--</strong>
-    </div>
-  </div>
-</div>
+        <!-- Bienvenida -->
+        <section class="bienvenida">
 
-<div class="panel">
-  <h3>Simular dispensado</h3>
+            <img src="img/mascota.png" alt="Mascota">
 
-  <p class="estado">
-    Selecciona la cantidad de alimento que deseas simular.
-  </p>
+            <div class="saludo">
+                <h2>Hola, Poppy</h2>
+                <p>Es hora de cuidar de ti.</p>
+            </div>
 
-  <div class="botones">
-    <button onclick="dispensar(50)">DISPENSAR 50 GRAMOS</button>
+            <i class="huella" data-lucide="paw-print"></i>
 
-    <button onclick="dispensar(100)">DISPENSAR 100 GRAMOS</button>
+        </section>
 
-    <button onclick="dispensar(150)">DISPENSAR 150 GRAMOS</button>
-  </div>
+        <!-- Dispensador -->
+        <section class="tarjeta-dispensador">
 
-  <p id="mensaje">Motor listo</p>
-</div>
+            <div class="titulo-dispensador">
 
-</main>
+                <h3>
+                    <i data-lucide="wifi"></i>
+                    Dispensador
+                </h3>
 
-<script>
-const ESP32 = "http://192.168.0.136";
+                <span class="estado" id="estadoConexion">
+                    <span class="punto" id="puntoConexion"></span>
+                    Conectando...
+                </span>
 
-let dispensando = false;
+            </div>
 
-async function actualizarEstado() {
-  try {
-    const respuesta = await fetch(ESP32 + "/status");
+            <div class="contenido-dispensador">
 
-    if (!respuesta.ok) {
-      throw new Error("Error HTTP");
-    }
+                <div class="simulador-contenedor" role="img"
+                     aria-label="Simulador visual del nivel de alimento">
+                    <div class="tapa-contenedor"></div>
+                    <div class="cuerpo-contenedor">
+                        <div class="relleno-alimento" id="rellenoAlimento"></div>
+                        <span class="marca-nivel marca-25">25%</span>
+                        <span class="marca-nivel marca-50">50%</span>
+                        <span class="marca-nivel marca-75">75%</span>
+                    </div>
+                    <div class="base-contenedor"></div>
+                </div>
 
-    const datos = await respuesta.json();
+                <div class="informacion">
+                    <p>Nivel de alimento</p>
+                    <h2 class="porcentaje" id="porcentajeNivel">--%</h2>
 
-    document.getElementById("conexion").textContent =
-      "ESP32 conectado";
+                    <div class="barra-progreso">
+                        <div class="progreso" id="barraNivel"></div>
+                    </div>
 
-    if (datos.valid) {
-      document.getElementById("porcentaje").textContent =
-        datos.level + "%";
+                    <div class="lectura-distancia">
+                        <i data-lucide="radio"></i>
+                        <span>Distancia: <strong id="distanciaNivel">-- cm</strong></span>
+                    </div>
 
-      document.getElementById("distancia").textContent =
-        datos.distance.toFixed(1) + " cm";
+                    <span class="etiqueta-nivel" id="estadoNivel">Esperando lectura</span>
+                </div>
 
-      document.getElementById("alimento").style.height =
-        datos.level + "%";
+            </div>
 
-      let estado = "Medio";
+            <p class="nota-sensor" id="mensajeSensor">
+                El nivel se actualizará automáticamente desde el sensor ultrasónico.
+            </p>
 
-      if (datos.level <= 20) estado = "Bajo";
-      else if (datos.level >= 80) estado = "Lleno";
+        </section>
 
-      document.getElementById("nivelEstado").textContent =
-        estado;
+        <!-- Proxima alimentacion -->
+        <section class="proxima-alimentacion">
 
-    } else {
-      document.getElementById("conexion").textContent =
-        "Conectado, pero sin lectura valida";
+            <i data-lucide="calendar-days"></i>
 
-      document.getElementById("distancia").textContent =
-        "-- cm";
+            <div class="horario">
+                <p>Próxima alimentación</p>
+                <h3>Horario de prueba</h3>
+            </div>
 
-      document.getElementById("porcentaje").textContent =
-        "--%";
+            <span class="cantidad">Demo</span>
 
-      document.getElementById("nivelEstado").textContent =
-        "Sin lectura";
-    }
+        </section>
 
-  } catch (error) {
-    document.getElementById("conexion").textContent =
-      "Sin conexión con ESP32";
-  }
-}
+       <!-- Botones principales -->
+        <section class="controles">
 
-async function dispensar(gramos) {
-  if (dispensando) return;
+            <a href="dispensar.html" class="btn-dispensar">
+                <i data-lucide="utensils"></i>
+                Dispensar ahora
+            </a>
 
-  dispensando = true;
+            <a href="programar.html" class="btn-programar">
+                <i data-lucide="clock"></i>
+                Programar comida
+            </a>
 
-  const botones = document.querySelectorAll("button");
+        </section>
 
-  botones.forEach(boton => boton.disabled = true);
+        <!-- Menu inferior -->
+        <nav class="menu-inferior">
 
-  document.getElementById("mensaje").textContent =
-    "Dispensando " + gramos + " gramos...";
+            <a href="registro.html" class="opcion-menu">
+                <i data-lucide="clipboard-list"></i>
+                <span>Registro</span>
+            </a>
 
-  try {
-    const respuesta = await fetch(
-      ESP32 + "/dispense?grams=" + gramos,
-      { method: "POST" }
-    );
+            <a href="informacion.html" class="opcion-menu">
+                <i data-lucide="info"></i>
+                <span>Información</span>
+            </a>
 
-    if (!respuesta.ok) {
-      throw new Error("Error al dispensar");
-    }
+            <button class="opcion-menu">
+                <i data-lucide="paw-print"></i>
+                <span>Mi mascota</span>
+            </button>
 
-    const resultado = await respuesta.json();
+        </nav>
 
-    if (!resultado.success) {
-      throw new Error("El ESP32 no pudo ejecutar la orden");
-    }
+    </main>
 
-    document.getElementById("mensaje").textContent =
-      "Simulación de " + gramos + " gramos completada";
 
-  } catch (error) {
-    document.getElementById("mensaje").textContent =
-      "Error al comunicarse con el ESP32";
+    <script>
+        // La pagina GitHub Pages consulta al ESP32 dentro de la misma red Wi-Fi.
+        const ESP32_URL = "http://192.168.0.136";
 
-  } finally {
-    dispensando = false;
+        async function actualizarPanelDispensador() {
+            const estado = document.getElementById("estadoConexion");
+            const porcentaje = document.getElementById("porcentajeNivel");
+            const distancia = document.getElementById("distanciaNivel");
+            const relleno = document.getElementById("rellenoAlimento");
+            const barra = document.getElementById("barraNivel");
+            const estadoNivel = document.getElementById("estadoNivel");
+            const mensaje = document.getElementById("mensajeSensor");
 
-    botones.forEach(boton => boton.disabled = false);
+            try {
+                const respuesta = await fetch(`${ESP32_URL}/status`, {
+                    cache: "no-store"
+                });
+                if (!respuesta.ok) throw new Error("Respuesta HTTP no válida");
 
-    actualizarEstado();
-  }
-}
+                const datos = await respuesta.json();
+                estado.lastChild.textContent = " En línea";
+                estado.classList.remove("estado-desconectado");
 
-// ACTUALIZACION AUTOMATICA
-actualizarEstado();
-setInterval(actualizarEstado, 1000);
-</script>
+                if (datos.valid) {
+                    const nivel = Math.max(0, Math.min(100, Number(datos.level)));
+                    porcentaje.textContent = `${nivel}%`;
+                    distancia.textContent = `${Number(datos.distance).toFixed(1)} cm`;
+                    relleno.style.height = `${nivel}%`;
+                    barra.style.width = `${nivel}%`;
+
+                    let texto = "Nivel medio";
+                    if (nivel <= 20) texto = "Alimento bajo";
+                    else if (nivel >= 80) texto = "Contenedor lleno";
+                    estadoNivel.textContent = texto;
+                    mensaje.textContent = "Lectura del sensor actualizada automáticamente.";
+                } else {
+                    porcentaje.textContent = "--%";
+                    distancia.textContent = "-- cm";
+                    estadoNivel.textContent = "Sin lectura";
+                    mensaje.textContent = "No se obtuvo una medición válida del sensor.";
+                }
+            } catch (error) {
+                estado.lastChild.textContent = " Sin conexión";
+                estado.classList.add("estado-desconectado");
+                porcentaje.textContent = "--%";
+                distancia.textContent = "-- cm";
+                estadoNivel.textContent = "Desconectado";
+                mensaje.textContent = "Verifica que el ESP32 esté encendido y conectado a la misma Wi-Fi.";
+            }
+        }
+
+        actualizarPanelDispensador();
+        setInterval(actualizarPanelDispensador, 1000);
+    </script>
+
+    <script>
+        lucide.createIcons();
+    </script>
 
 </body>
 </html>

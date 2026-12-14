@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PetCare | Información</title>
+
+    <link rel="stylesheet" href="cssinformacion.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ICONOS SVG -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         style="display: none;">
+
+        <symbol id="icon-flecha" viewBox="0 0 24 24">
+            <path d="M19 12H5 M12 19L5 12L12 5"/>
+        </symbol>
+
+        <symbol id="icon-libro" viewBox="0 0 24 24">
+            <path d="M12 7Q7 3 3 5V20Q7 18 12 21
+                     Q17 18 21 20V5Q17 3 12 7Z
+                     M12 7V21"/>
+        </symbol>
+
+        <symbol id="icon-buscar" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6"/>
+            <path d="M15 15L21 21"/>
+        </symbol>
+
+        <symbol id="icon-derecha" viewBox="0 0 24 24">
+            <path d="M9 6L15 12L9 18"/>
+        </symbol>
+
+        <symbol id="icon-comida" viewBox="0 0 24 24">
+            <path d="M3 2V7A4 4 0 0 0 11 7V2
+                     M7 2V22
+                     M21 2C16 5 16 10 16 13H21
+                     M21 2V22"/>
+        </symbol>
+
+        <symbol id="icon-agua" viewBox="0 0 24 24">
+            <path d="M12 2
+                     C9 7 5 11 5 15
+                     A7 7 0 0 0 19 15
+                     C19 11 15 7 12 2Z"/>
+        </symbol>
+
+        <symbol id="icon-salud" viewBox="0 0 24 24">
+            <path d="M12 21L3 12
+                     A5 5 0 0 1 12 6
+                     A5 5 0 0 1 21 12Z"/>
+            <path d="M3 12H8L10 9L13 15L15 12H21"/>
+        </symbol>
+
+        <symbol id="icon-reloj" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6V12L16 14"/>
+        </symbol>
+
+        <symbol id="icon-registro" viewBox="0 0 24 24">
+            <rect x="5" y="4" width="14"
+                  height="18" rx="2"/>
+            <rect x="9" y="2" width="6"
+                  height="4" rx="1"/>
+            <path d="M9 11H15 M9 15H15 M9 19H13"/>
+        </symbol>
+
+        <symbol id="icon-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 11V17 M12 7H12.01"/>
+        </symbol>
+
+        <symbol id="icon-huella" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="17" rx="6" ry="4"/>
+            <ellipse cx="4" cy="10" rx="2" ry="3"/>
+            <ellipse cx="9" cy="5" rx="2" ry="3"/>
+            <ellipse cx="15" cy="5" rx="2" ry="3"/>
+            <ellipse cx="20" cy="10" rx="2" ry="3"/>
+        </symbol>
+
+    </svg>
+
+
+    <main class="app">
+
+        <!-- ENCABEZADO -->
+
+        <header class="encabezado">
+
+            <a href="index.html"
+               class="btn-regresar"
+               aria-label="Regresar al inicio">
+
+                <svg>
+                    <use href="#icon-flecha"/>
+                </svg>
+
+            </a>
+
+            <h1>Información</h1>
+
+            <svg class="icono-encabezado">
+                <use href="#icon-libro"/>
+            </svg>
+
+        </header>
+
+
+        <!-- TARJETA DE BIENVENIDA -->
+
+        <section class="bienvenida">
+
+            <div class="texto-bienvenida">
+
+                <h2>Cuida a tu mascota</h2>
+
+                <p>
+                    Pequeños cuidados, grandes
+                    momentos juntos.
+                </p>
+
+            </div>
+
+            <svg class="huella-decorativa">
+                <use href="#icon-huella"/>
+            </svg>
+
+        </section>
+
+
+        <!-- BUSCADOR -->
+
+        <div class="buscador">
+
+            <svg>
+                <use href="#icon-buscar"/>
+            </svg>
+
+            <input type="search"
+                   placeholder="¿Qué deseas aprender?"
+                   aria-label="Buscar información">
+
+        </div>
+
+
+        <!-- TIPOS DE MASCOTAS -->
+
+        <section class="seccion-mascotas">
+
+            <h2 class="titulo-seccion">
+                Explora por mascota
+            </h2>
+
+            <div class="categorias">
+
+                <!-- PERROS -->
+
+                <article class="tarjeta-animal">
+
+                    <img src="img/perro.png"
+                         alt="Perro">
+
+                    <div class="nombre-animal">
+
+                        <h3>Perros</h3>
+
+                        <svg>
+                            <use href="#icon-derecha"/>
+                        </svg>
+
+                    </div>
+
+                </article>
+
+
+                <!-- GATOS -->
+
+                <article class="tarjeta-animal">
+
+                    <img src="img/gato.png"
+                         alt="Gato">
+
+                    <div class="nombre-animal">
+
+                        <h3>Gatos</h3>
+
+                        <svg>
+                            <use href="#icon-derecha"/>
+                        </svg>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONSEJOS Y CUIDADOS -->
+
+        <section class="seccion-consejos">
+
+            <h2 class="titulo-seccion">
+                Consejos y cuidados
+            </h2>
+
+            <div class="lista-consejos">
+
+
+                <!-- ALIMENTACION -->
+
+                <article class="tarjeta-consejo">
+
+                    <div class="icono-consejo alimentacion">
+
+                        <svg>
+                            <use href="#icon-comida"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="texto-consejo">
+
+                        <h3>Alimentación saludable</h3>
+
+                        <p>
+                            Conoce sus necesidades alimenticias.
+                        </p>
+
+                    </div>
+
+                    <svg class="flecha-consejo">
+                        <use href="#icon-derecha"/>
+                    </svg>
+
+                </article>
+
+
+                <!-- HIDRATACION -->
+
+                <article class="tarjeta-consejo">
+
+                    <div class="icono-consejo hidratacion">
+
+                        <svg>
+                            <use href="#icon-agua"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="texto-consejo">
+
+                        <h3>Hidratación</h3>
+
+                        <p>
+                            La importancia del agua fresca.
+                        </p>
+
+                    </div>
+
+                    <svg class="flecha-consejo">
+                        <use href="#icon-derecha"/>
+                    </svg>
+
+                </article>
+
+
+                <!-- SALUD -->
+
+                <article class="tarjeta-consejo">
+
+                    <div class="icono-consejo salud">
+
+                        <svg>
+                            <use href="#icon-salud"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="texto-consejo">
+
+                        <h3>Salud y bienestar</h3>
+
+                        <p>
+                            Cuidados para una vida saludable.
+                        </p>
+
+                    </div>
+
+                    <svg class="flecha-consejo">
+                        <use href="#icon-derecha"/>
+                    </svg>
+
+                </article>
+
+
+                <!-- RUTINAS -->
+
+                <article class="tarjeta-consejo">
+
+                    <div class="icono-consejo rutinas">
+
+                        <svg>
+                            <use href="#icon-reloj"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="texto-consejo">
+
+                        <h3>Hábitos y rutinas</h3>
+
+                        <p>
+                            Organiza sus actividades diarias.
+                        </p>
+
+                    </div>
+
+                    <svg class="flecha-consejo">
+                        <use href="#icon-derecha"/>
+                    </svg>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENU INFERIOR -->
+
+        <nav class="menu-inferior">
+
+            <button class="opcion-menu">
+
+                <svg>
+                    <use href="#icon-registro"/>
+                </svg>
+
+                <span>Registro</span>
+
+            </button>
+
+
+            <a href="informacion.html"
+               class="opcion-menu activo"
+               aria-current="page">
+
+                <div class="icono-activo">
+
+                    <svg>
+                        <use href="#icon-info"/>
+                    </svg>
+
+                </div>
+
+                <span>Información</span>
+
+            </a>
+
+
+            <button class="opcion-menu">
+
+                <svg>
+                    <use href="#icon-huella"/>
+                </svg>
+
+                <span>Mi mascota</span>
+
+            </button>
+
+        </nav>
+
+    </main>
+
+</body>
+
+</html>

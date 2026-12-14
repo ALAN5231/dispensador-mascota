@@ -1,0 +1,719 @@
+
+/* =====================================
+   PALETA DE COLORES
+===================================== */
+
+:root {
+
+    --cafe-oscuro: #614615;
+    --dorado-claro: #E6BF77;
+    --dorado: #E0A332;
+    --cafe-secundario: #615132;
+    --dorado-oscuro: #AD7E26;
+
+    --fondo: #FAF7F0;
+    --crema: #F3E7D2;
+    --blanco: #FFFDF8;
+
+    --verde: #348A43;
+    --verde-claro: #E4EFDA;
+
+    --sombra: 0 4px 15px rgba(97, 70, 21, 0.10);
+
+}
+
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: 'Nunito', sans-serif;
+
+    background-color: var(--fondo);
+    color: var(--cafe-oscuro);
+
+    display: flex;
+    justify-content: center;
+
+    min-height: 100vh;
+
+}
+
+.app {
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+
+    padding: 24px 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+}
+
+button {
+
+    font-family: inherit;
+    color: inherit;
+
+    border: none;
+    cursor: pointer;
+
+}
+
+a,
+a:visited {
+
+    color: var(--cafe-oscuro);
+    text-decoration: none;
+
+}
+
+svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+}
+
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.encabezado h1 {
+
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+
+    flex: 1;
+
+}
+
+.btn-regresar {
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+
+    border-radius: 50%;
+    flex-shrink: 0;
+
+}
+
+.icono-encabezado {
+
+    color: var(--dorado-oscuro);
+
+}
+
+.descripcion {
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--cafe-secundario);
+
+}
+
+
+/* =====================================
+   TARJETA DE MASCOTA
+===================================== */
+
+.tarjeta-mascota {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 22px 15px;
+
+    background-color: var(--blanco);
+
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+
+    text-align: center;
+
+}
+
+.imagen-plato {
+
+    width: 165px;
+    height: 165px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle,
+        var(--crema),
+        var(--fondo)
+    );
+
+    border-radius: 50%;
+
+    margin-bottom: 14px;
+
+}
+
+.plato {
+
+    width: 155px;
+    height: 145px;
+
+    stroke: none;
+
+}
+
+.tarjeta-mascota h2 {
+
+    font-size: 23px;
+    font-weight: 900;
+
+    margin-bottom: 5px;
+
+}
+
+.tarjeta-mascota p {
+
+    font-size: 13px;
+    color: var(--cafe-secundario);
+
+}
+
+
+/* Estado del dispensador */
+
+.estado {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: var(--verde-claro);
+    color: var(--verde);
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    margin-top: 14px;
+
+}
+
+.punto {
+
+    width: 7px;
+    height: 7px;
+
+    background-color: var(--verde);
+    border-radius: 50%;
+
+}
+
+
+/* =====================================
+   TARJETA DE PORCION
+===================================== */
+
+.tarjeta-porcion {
+
+    padding: 20px 16px;
+
+    background-color: var(--blanco);
+
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+
+}
+
+.tarjeta-porcion h3 {
+
+    font-size: 16px;
+    font-weight: 800;
+
+    text-align: center;
+
+}
+
+.selector-porcion {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin: 22px 0;
+
+}
+
+
+/* Botones de cantidad */
+
+.btn-cantidad {
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+    transition: 0.2s;
+
+}
+
+.btn-sumar {
+
+    background-color: var(--dorado-claro);
+
+}
+
+.btn-cantidad:hover {
+
+    background-color: var(--dorado-claro);
+
+}
+
+.btn-cantidad:active {
+
+    transform: scale(0.92);
+
+}
+
+
+/* Cantidad de alimento */
+
+.valor-porcion {
+
+    text-align: center;
+
+}
+
+.cantidad {
+
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    gap: 4px;
+
+}
+
+.cantidad input {
+
+    width: 105px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--cafe-oscuro);
+
+    font-family: inherit;
+    font-size: 48px;
+    font-weight: 900;
+
+    text-align: right;
+
+    appearance: textfield;
+
+}
+
+.cantidad input::-webkit-inner-spin-button,
+.cantidad input::-webkit-outer-spin-button {
+
+    -webkit-appearance: none;
+    margin: 0;
+
+}
+
+.cantidad input:focus-visible {
+
+    outline: 2px solid var(--dorado-claro);
+    border-radius: 8px;
+
+}
+
+.cantidad span {
+
+    font-size: 30px;
+    font-weight: 800;
+
+}
+
+.valor-porcion p {
+
+    font-size: 11px;
+    color: var(--cafe-secundario);
+
+}
+
+hr {
+
+    border: none;
+
+    height: 1px;
+
+    background-color: var(--crema);
+
+    margin: 18px 0;
+
+}
+
+
+/* =====================================
+   PORCIONES RAPIDAS
+===================================== */
+
+.titulo-porciones {
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: var(--cafe-secundario);
+
+    margin-bottom: 12px;
+
+}
+
+.porciones-rapidas {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 8px;
+
+}
+
+.porciones-rapidas label {
+
+    position: relative;
+    cursor: pointer;
+
+}
+
+.porciones-rapidas input {
+
+    position: absolute;
+    opacity: 0;
+
+}
+
+.porciones-rapidas span {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+
+    background-color: var(--fondo);
+
+    border: 1px solid #E6D9C1;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    transition: 0.2s;
+
+}
+
+.porciones-rapidas input:checked + span {
+
+    background-color: var(--dorado-claro);
+
+    border-color: var(--dorado-oscuro);
+
+}
+
+.porciones-rapidas input:focus-visible + span {
+
+    outline: 2px solid var(--cafe-oscuro);
+
+    outline-offset: 3px;
+
+}
+
+
+/* =====================================
+   AVISO INFORMATIVO
+===================================== */
+
+.aviso {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 15px;
+
+    background-color: var(--crema);
+
+    border-radius: 16px;
+
+}
+
+.aviso svg {
+
+    width: 24px;
+    height: 24px;
+
+    color: var(--dorado-oscuro);
+
+    flex-shrink: 0;
+
+}
+
+.aviso p {
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--cafe-secundario);
+
+}
+
+
+/* =====================================
+   BOTONES PRINCIPALES
+===================================== */
+
+.controles {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: auto;
+
+}
+
+.btn-confirmar,
+.btn-cancelar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    transition: 0.2s;
+
+}
+
+.btn-confirmar {
+
+    background: linear-gradient(
+        110deg,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    box-shadow: var(--sombra);
+
+}
+
+.btn-cancelar,
+.btn-cancelar:visited {
+
+    background-color: transparent;
+
+    border: 1.5px solid var(--cafe-oscuro);
+
+    color: var(--cafe-oscuro);
+    text-decoration: none;
+
+}
+
+.btn-confirmar:hover {
+
+    filter: brightness(0.96);
+
+}
+
+.btn-cancelar:hover {
+
+    background-color: var(--crema);
+
+}
+
+.btn-confirmar:active,
+.btn-cancelar:active {
+
+    transform: scale(0.98);
+
+}
+
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 360px) {
+
+    .app {
+
+        padding: 20px 12px;
+        gap: 14px;
+
+    }
+
+    .encabezado h1 {
+
+        font-size: 18px;
+
+    }
+
+    .tarjeta-mascota h2 {
+
+        font-size: 20px;
+
+    }
+
+    .imagen-plato {
+
+        width: 140px;
+        height: 140px;
+
+    }
+
+    .plato {
+
+        width: 130px;
+
+    }
+
+    .cantidad input {
+
+        font-size: 40px;
+        width: 85px;
+
+    }
+
+    .btn-cantidad {
+
+        width: 40px;
+        height: 40px;
+
+    }
+
+    .porciones-rapidas {
+
+        gap: 5px;
+
+    }
+
+}
+
+/* =====================================
+   BOTONES DE PRUEBA DEL MOTOR ESP32
+===================================== */
+.descripcion-control {
+    margin: 10px 0 18px;
+    color: var(--cafe-secundario);
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: center;
+}
+.botones-prueba {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+}
+.btn-prueba {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 15px;
+    background: var(--crema);
+    color: var(--cafe-oscuro);
+    border: 1px solid #E6D9C1;
+    transition: transform .15s ease, background .15s ease;
+}
+.btn-prueba strong {
+    font-size: 18px;
+    font-weight: 900;
+}
+.btn-prueba span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cafe-secundario);
+}
+.btn-prueba:hover:not(:disabled) {
+    background: var(--dorado-claro);
+    transform: translateY(-1px);
+}
+.btn-prueba:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+.estado-dispensado {
+    margin-top: 15px;
+    text-align: center;
+    color: var(--cafe-secundario);
+    font-size: 12px;
+    min-height: 18px;
+}

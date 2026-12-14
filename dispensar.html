@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PetCare | Dispensar alimento</title>
+
+    <link rel="stylesheet" href="cssdispensar.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- ENCABEZADO -->
+
+        <header class="encabezado">
+
+            <a href="index.html"
+               class="btn-regresar"
+               aria-label="Regresar al inicio">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 12H5 M12 19L5 12L12 5"/>
+                </svg>
+
+            </a>
+
+            <h1>Dispensar alimento</h1>
+
+            <svg class="icono-encabezado"
+                 viewBox="0 0 24 24">
+
+                <path d="M3 2V7A4 4 0 0 0 11 7V2
+                         M7 2V22
+                         M21 2C16 5 16 10 16 13H21
+                         M21 2V22"/>
+
+            </svg>
+
+        </header>
+
+
+        <p class="descripcion">
+
+            Selecciona la cantidad de alimento que
+            deseas darle a tu mascota.
+
+        </p>
+
+
+        <!-- TARJETA DE BIENVENIDA -->
+
+        <section class="tarjeta-mascota">
+
+            <div class="imagen-plato">
+
+                <svg viewBox="0 0 180 150"
+                     class="plato"
+                     role="img"
+                     aria-label="Plato con croquetas">
+
+                    <defs>
+
+                        <pattern id="croquetas"
+                                 width="20"
+                                 height="16"
+                                 patternUnits="userSpaceOnUse">
+
+                            <rect width="20"
+                                  height="16"
+                                  fill="#614615"/>
+
+                            <ellipse cx="5" cy="4"
+                                     rx="5" ry="3"
+                                     fill="#AD7E26"/>
+
+                            <ellipse cx="15" cy="12"
+                                     rx="5" ry="3"
+                                     fill="#E6BF77"/>
+
+                        </pattern>
+
+                        <linearGradient id="color-plato">
+
+                            <stop offset="0%"
+                                  stop-color="#AD7E26"/>
+
+                            <stop offset="50%"
+                                  stop-color="#E0A332"/>
+
+                            <stop offset="100%"
+                                  stop-color="#E6BF77"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <!-- Sombra -->
+
+                    <ellipse cx="90" cy="128"
+                             rx="73" ry="8"
+                             fill="#614615"
+                             opacity="0.12"/>
+
+                    <!-- Borde del plato -->
+
+                    <ellipse cx="90" cy="63"
+                             rx="73" ry="25"
+                             fill="#AD7E26"/>
+
+                    <!-- Alimento -->
+
+                    <ellipse cx="90" cy="61"
+                             rx="63" ry="18"
+                             fill="url(#croquetas)"/>
+
+                    <!-- Cuerpo del plato -->
+
+                    <path d="M17 64
+                             Q90 103 163 64
+                             L149 112
+                             Q90 145 31 112 Z"
+                          fill="url(#color-plato)"/>
+
+                    <path d="M17 64 Q90 103 163 64"
+                          fill="none"
+                          stroke="#E6BF77"
+                          stroke-width="5"/>
+
+                    <!-- Huella -->
+
+                    <g fill="#614615">
+
+                        <ellipse cx="90" cy="109"
+                                 rx="10" ry="7"/>
+
+                        <ellipse cx="77" cy="100"
+                                 rx="4" ry="6"
+                                 transform="rotate(-25 77 100)"/>
+
+                        <ellipse cx="86" cy="94"
+                                 rx="4" ry="6"/>
+
+                        <ellipse cx="96" cy="94"
+                                 rx="4" ry="6"/>
+
+                        <ellipse cx="104" cy="101"
+                                 rx="4" ry="6"
+                                 transform="rotate(25 104 101)"/>
+
+                    </g>
+
+                </svg>
+
+            </div>
+
+            <h2>¡Hora de comer, Max!</h2>
+
+            <p>Una porción preparada con cariño.</p>
+
+            <span class="estado">
+
+                <span class="punto"></span>
+
+                Dispensador en línea
+
+            </span>
+
+        </section>
+
+
+        <!-- CONTROL DE DISPENSADO DE PRUEBA -->
+        <section class="tarjeta-porcion">
+            <h3>Simular dispensado</h3>
+            <p class="descripcion-control">
+                Selecciona una cantidad para probar el giro del motor.
+                Las cantidades son valores de simulación, todavía no gramos calibrados.
+            </p>
+
+            <div class="botones-prueba">
+                <button class="btn-prueba" data-grams="50">
+                    <strong>50 g</strong>
+                    <span>Giro corto</span>
+                </button>
+                <button class="btn-prueba" data-grams="100">
+                    <strong>100 g</strong>
+                    <span>Giro medio</span>
+                </button>
+                <button class="btn-prueba" data-grams="150">
+                    <strong>150 g</strong>
+                    <span>Giro largo</span>
+                </button>
+            </div>
+            <p id="estadoDispensado" class="estado-dispensado" aria-live="polite">
+                Motor listo para probar.
+            </p>
+        </section>
+
+        <!-- AVISO -->
+
+        <section class="aviso">
+
+            <svg viewBox="0 0 24 24">
+
+                <circle cx="12" cy="12" r="10"/>
+
+                <path d="M12 11V17 M12 7H12.01"/>
+
+            </svg>
+
+            <p>
+
+                Esta versión es de prueba: 50, 100 y 150 g representan
+                movimientos diferentes del motor, no cantidades pesadas reales.
+
+            </p>
+
+        </section>
+
+
+        <section class="controles">
+            <a href="index.html" class="btn-cancelar">Regresar al inicio</a>
+        </section>
+
+    </main>
+
+    <script>
+        const ESP32_URL = "http://192.168.0.136";
+        let dispensando = false;
+
+        const botonesPrueba = document.querySelectorAll(".btn-prueba");
+        const estadoDispensado = document.getElementById("estadoDispensado");
+
+        async function dispensarPrueba(gramos) {
+            if (dispensando) return;
+
+            dispensando = true;
+            botonesPrueba.forEach(boton => boton.disabled = true);
+            estadoDispensado.textContent = `Enviando orden de ${gramos} g...`;
+
+            try {
+                const respuesta = await fetch(
+                    `${ESP32_URL}/dispense?grams=${gramos}`,
+                    { method: "POST" }
+                );
+
+                if (!respuesta.ok) {
+                    const detalle = await respuesta.text();
+                    throw new Error(detalle || "Error en el ESP32");
+                }
+
+                const resultado = await respuesta.json();
+                if (!resultado.success) {
+                    throw new Error(resultado.message || "No se pudo dispensar");
+                }
+
+                estadoDispensado.textContent =
+                    `Prueba de ${gramos} g completada (${resultado.steps} pasos).`;
+            } catch (error) {
+                estadoDispensado.textContent =
+                    "No se pudo comunicar con el ESP32. Verifica su conexión Wi-Fi.";
+                console.error(error);
+            } finally {
+                dispensando = false;
+                botonesPrueba.forEach(boton => boton.disabled = false);
+            }
+        }
+
+        botonesPrueba.forEach(boton => {
+            boton.addEventListener("click", () => {
+                dispensarPrueba(Number(boton.dataset.grams));
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

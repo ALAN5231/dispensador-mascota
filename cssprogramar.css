@@ -1,0 +1,609 @@
+
+/* =====================================
+   PALETA DE COLORES
+===================================== */
+
+:root {
+
+    --cafe-oscuro: #614615;
+    --dorado-claro: #E6BF77;
+    --dorado: #E0A332;
+    --cafe-secundario: #615132;
+    --dorado-oscuro: #AD7E26;
+
+    --fondo: #FAF7F0;
+    --crema: #F3E7D2;
+    --blanco: #FFFDF8;
+
+    --sombra: 0 4px 15px rgba(97, 70, 21, 0.10);
+
+}
+
+
+/* =====================================
+   ESTILOS GENERALES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Nunito', sans-serif;
+
+    background-color: var(--fondo);
+    color: var(--cafe-oscuro);
+
+    display: flex;
+    justify-content: center;
+
+    min-height: 100vh;
+
+}
+
+button {
+
+    font-family: inherit;
+    color: inherit;
+
+    border: none;
+    cursor: pointer;
+
+}
+
+svg {
+
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+}
+
+.app {
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+
+    padding: 24px 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+}
+
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+.encabezado-pantalla {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.encabezado-pantalla h1 {
+
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+
+    flex: 1;
+
+}
+
+.btn-regresar {
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--cafe-oscuro);
+    background-color: var(--crema);
+
+    border-radius: 50%;
+    text-decoration: none;
+
+    flex-shrink: 0;
+
+}
+
+.icono-encabezado {
+
+    color: var(--dorado-oscuro);
+
+    width: 25px;
+    height: 25px;
+
+}
+
+.descripcion-pantalla {
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: var(--cafe-secundario);
+
+}
+
+
+/* =====================================
+   PROXIMA ALIMENTACION
+===================================== */
+
+.tarjeta-proxima {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 20px 15px;
+
+    background: linear-gradient(
+        120deg,
+        var(--dorado-claro),
+        var(--crema)
+    );
+
+    border-radius: 22px;
+    box-shadow: var(--sombra);
+
+}
+
+.icono-proxima {
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255, 255, 255, 0.4);
+
+    border-radius: 15px;
+    flex-shrink: 0;
+
+}
+
+.icono-proxima svg {
+
+    width: 30px;
+    height: 30px;
+
+}
+
+.datos-proxima {
+
+    flex: 1;
+
+}
+
+.datos-proxima p {
+
+    font-size: 12px;
+    font-weight: 600;
+
+}
+
+.datos-proxima h2 {
+
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.3;
+
+}
+
+.datos-proxima span {
+
+    font-size: 12px;
+
+}
+
+.cantidad {
+
+    background-color: var(--blanco);
+
+    padding: 8px 13px;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+/* =====================================
+   LISTA DE HORARIOS
+===================================== */
+
+.titulo-horarios {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 8px 0 15px;
+
+}
+
+.titulo-horarios h2 {
+
+    font-size: 19px;
+    font-weight: 900;
+
+}
+
+.titulo-horarios span {
+
+    font-size: 12px;
+    color: var(--cafe-secundario);
+
+}
+
+.lista-horarios {
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+}
+
+
+/* =====================================
+   TARJETAS DE HORARIOS
+===================================== */
+
+.tarjeta-horario {
+
+    background-color: var(--blanco);
+
+    border-radius: 20px;
+    padding: 16px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.contenido-horario {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+}
+
+.icono-horario {
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--crema);
+    color: var(--dorado-oscuro);
+
+    border-radius: 14px;
+
+    flex-shrink: 0;
+
+}
+
+.icono-horario svg {
+
+    width: 25px;
+    height: 25px;
+
+}
+
+.datos-horario {
+
+    flex: 1;
+    min-width: 0;
+
+}
+
+.datos-horario h3 {
+
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.2;
+
+}
+
+.datos-horario p {
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-top: 4px;
+
+}
+
+.datos-horario small {
+
+    font-size: 11px;
+    color: var(--cafe-secundario);
+
+}
+
+
+/* =====================================
+   INTERRUPTORES
+===================================== */
+
+.interruptor {
+
+    position: relative;
+
+    display: inline-block;
+
+    width: 43px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+}
+
+.interruptor input {
+
+    opacity: 0;
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+}
+
+.deslizador {
+
+    position: absolute;
+    inset: 0;
+
+    background-color: #D8CEBD;
+
+    border-radius: 30px;
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.deslizador::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 3px;
+    bottom: 3px;
+
+    width: 19px;
+    height: 19px;
+
+    background-color: white;
+
+    border-radius: 50%;
+
+    transition: 0.3s;
+
+}
+
+.interruptor input:checked + .deslizador {
+
+    background-color: var(--dorado-oscuro);
+
+}
+
+.interruptor input:checked + .deslizador::before {
+
+    transform: translateX(18px);
+
+}
+
+.interruptor input:focus-visible + .deslizador {
+
+    outline: 2px solid var(--cafe-oscuro);
+    outline-offset: 3px;
+
+}
+
+
+/* =====================================
+   EDITAR Y ELIMINAR
+===================================== */
+
+.acciones-horario {
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+
+    border-top: 1px solid var(--crema);
+
+    margin-top: 14px;
+    padding-top: 12px;
+
+}
+
+.acciones-horario button {
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    background: transparent;
+
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+.acciones-horario svg {
+
+    width: 15px;
+    height: 15px;
+
+}
+
+.btn-editar {
+
+    color: var(--cafe-oscuro);
+
+}
+
+.btn-eliminar {
+
+    color: #B84D36;
+
+}
+
+
+/* =====================================
+   BOTON AGREGAR HORARIO
+===================================== */
+
+.btn-dispensar {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px;
+
+    background: linear-gradient(
+        110deg,
+        var(--dorado),
+        var(--dorado-claro)
+    );
+
+    color: var(--cafe-oscuro);
+
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    box-shadow: var(--sombra);
+
+    transition: 0.2s ease;
+
+}
+
+.btn-dispensar:hover {
+
+    filter: brightness(0.96);
+
+}
+
+.btn-dispensar:active {
+
+    transform: scale(0.98);
+
+}
+
+
+/* =====================================
+   AVISO INFORMATIVO
+===================================== */
+
+.aviso-programacion {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 15px;
+
+    background-color: var(--crema);
+
+    border-radius: 15px;
+
+}
+
+.aviso-programacion svg {
+
+    width: 22px;
+    height: 22px;
+
+    color: var(--dorado-oscuro);
+
+    flex-shrink: 0;
+
+}
+
+.aviso-programacion p {
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--cafe-secundario);
+
+}
+
+
+/* =====================================
+   DISEÑO RESPONSIVO
+===================================== */
+
+@media (max-width: 360px) {
+
+    .app {
+
+        padding: 20px 12px;
+
+    }
+
+    .encabezado-pantalla h1 {
+
+        font-size: 18px;
+
+    }
+
+    .tarjeta-proxima {
+
+        padding: 14px 10px;
+        gap: 8px;
+
+    }
+
+    .datos-proxima h2 {
+
+        font-size: 26px;
+
+    }
+
+    .tarjeta-horario {
+
+        padding: 12px;
+
+    }
+
+}
